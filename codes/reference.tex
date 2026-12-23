@@ -1,0 +1,51 @@
+% Analytical schematic. Coordinates are powers in the estimates, not sampled errors.
+\documentclass[border=3bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,helvet,amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{1E3040}
+\definecolor{linecol}{HTML}{A8BAC6}
+\definecolor{gen}{HTML}{B34512}
+\definecolor{refcol}{HTML}{006E67}
+\definecolor{soft}{HTML}{EBF6F4}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,line cap=round,line join=round,
+every node/.style={font=\sffamily\fontsize{8.7bp}{10.4bp}\selectfont,inner sep=1bp,text=ink},
+tick/.style={font=\sffamily\fontsize{7.7bp}{9bp}\selectfont},
+flow/.style={-{Stealth[length=4bp,width=3.6bp]},line width=.85bp,draw=ink!70}]
+% A coefficient with the stipulated regularity gives the general exponent.
+\begin{scope}[shift={(30,-51)},x=128bp,y=146bp]
+\coordinate (A) at (.69,{(1+.69)/2});
+\coordinate (B) at (.69,1);
+\draw[linecol,densely dashed,thin] (0,1)--(1,1);
+\draw[linecol,densely dashed,thin] (0,.845)-|( .69,.5);
+\draw[ink,line width=.55bp] (0,1.04)--(0,.5)--(1.02,.5);
+\foreach \g in {0,0.69,1}\draw[ink,thin] (\g,.5)--++(0,-.018) node[below,tick]{\g};
+\foreach \b in {0.5,0.845,1}\draw[ink,thin] (0,\b)--++(-.018,0) node[left,tick]{\b};
+\draw[gen,line width=1.35bp] (0,.5)--(1,1);
+\draw[-{Stealth[length=4bp,width=4bp]},refcol,line width=1.1bp,shorten >=3bp] (A)--(B);
+\fill[gen] (A) circle[radius=2.25bp];
+\fill[refcol] (B) ++(-2.5bp,-2.5bp) rectangle ++(5bp,5bp);
+\node[text=refcol,anchor=east] at (.63,.957) {Ammonia};
+\node[text=gen,fill=white] at (.66,.636) {$\beta=(1+\gamma)/2$};
+\node[rotate=90] at (-.28,.75){Flux exponent $\beta$};
+\node at (.5,.36){Rate exponent $\gamma$};
+\end{scope}
+\draw[linecol!75,thin] (177,0)--(177,101);
+% Separate use of the same kinetic law in the two estimates.
+\node[anchor=west] at (190,94) {Ammonia decomposition near depletion};
+\node[anchor=west] at (190,76) {$\Phi=u^{0.69}\Psi$ \quad $\Psi$ is Lipschitz in $U_N$ and $U_H$};
+\draw[ink!70,line width=.85bp] (198,66)--(198,13);
+\foreach \y in {49,13} \draw[flow] (198,\y)--(212,\y);
+\node[anchor=west,text=gen] at (215,55) {General estimate};
+\node[anchor=west] at (215,42) {Use $\gamma=0.69$};
+\node[anchor=west,text=refcol] at (215,19) {Ammonia as reference};
+\node[anchor=west] at (215,6) {$b_A=0$ leaves $V_A$ unchanged};
+\foreach \y/\tone in {49/gen,13/refcol} {
+  \draw[flow,\tone] (331,\y)--(347,\y);
+  \fill[\tone!8,rounded corners=3bp] (351,\y-12) rectangle (410,\y+12);
+}
+\node[text=gen,font=\fontsize{11bp}{12bp}\selectfont] at (380.5,49) {$O(S^{0.845})$};
+\node[text=refcol,font=\fontsize{11bp}{12bp}\selectfont] at (380.5,13) {$O(S)$};
+\end{tikzpicture}
+\end{document}

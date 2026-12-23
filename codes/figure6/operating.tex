@@ -1,0 +1,68 @@
+\documentclass[border=3bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,helvet}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\definecolor{ink}{HTML}{173244}
+\definecolor{gridcol}{HTML}{BACBD6}
+\definecolor{pass}{HTML}{006D65}
+\definecolor{open}{HTML}{DEE8F0}
+\definecolor{fail}{HTML}{AD3D08}
+\definecolor{common}{HTML}{135C97}
+\input{brackets}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={text=ink,inner sep=1bp,font=\sffamily\fontsize{8.5bp}{10bp}\selectfont},
+ axis/.style={draw=ink,line width=.52bp},tick/.style={font=\sffamily\fontsize{7.9bp}{9bp}\selectfont},
+ tag/.style={fill=white,inner sep=1.8bp,rounded corners=1.5bp}]
+\input{projection}
+\fill[open!38] (z0)--(z5)--(b5)--(e5)--(e0)--(b0)--cycle;
+\foreach \k in {1,...,5}{
+ \draw[gridcol,line width=.38bp] (z\k)--(b\k)--(e\k);
+}
+\draw[ink!75,thin,dashed] (z3)--(b3)--(e3);
+\draw[gridcol,thin] (b0)--(b5);
+\node[anchor=south west,inner sep=0] at (0,0){\includegraphics[width=200bp]{surface.png}};
+\draw[axis] (z5)--(z0)--(x40)--(y75);
+\foreach \k/\val in {1/{\(-4\)},2/{\(-2\)},3/0,4/2,5/4}
+ \draw[axis] (z\k) -- ++(-2,0) node[left,tick]{\val};
+\foreach \j/\val in {15/0.15,20/0.20,25/0.25,30/0.30,35/0.35,40/0.40}
+ \draw[axis] (x\j) -- ++(-1,-2.6) node[below,tick]{\val};
+\foreach \q in {50,60,70}
+ \draw[axis] (y\q) -- ++(3,-1) node[right,tick]{\q};
+\node[rotate=-9.22] at (77,0){Current density (A\,cm$^{-2}$)};
+\node[rotate=47.76] at (193,14){Feed (sccm)};
+\node[rotate=90] at (-13,78){Margin lower bound (mV)};
+\draw[white,line width=1.3bp,dash pattern=on 3bp off 2bp] \seventy;
+\draw[ink,line join=round,line width=1.65bp,preaction={draw=white,line width=3bp}] \sixty;
+\node[tag] at (100,86){60 sccm};
+\node[tag,text=pass] at (100,114){70 sccm};
+\draw[fill=fail,draw=white,line width=.85bp] (path60n0) circle[radius=4bp];
+\draw[white,thick] ($(path60n0)+(-1.6,-1.6)$)--($(path60n0)+(1.6,1.6)$) ($(path60n0)+(-1.6,1.6)$)--($(path60n0)+(1.6,-1.6)$);
+\draw[fill=pass,draw=white,line width=.85bp] (path60n79) circle[radius=4bp];
+\draw[white,thick] ($(path60n79)+(-1.9,0)$)--($(path60n79)+(-.4,-1.5)$)--($(path60n79)+(2,1.5)$);
+\node[tag,text=fail] at (44,66){Below 99\%};
+\node[tag,text=pass] at (151,65){Meets 99\%};
+\begin{scope}[shift={(246,14)},x=1bp,y=5.25bp]
+\fill[open!38] (103,0) rectangle (153,24);
+\foreach \i in {50,55,60,65,70}{
+ \draw[gridcol,thin] (0,\i-50)--(153,\i-50);
+ \draw[axis] (0,\i-50)--++(-2,0) node[left,tick]{\i};}
+\draw[axis] (0,24)--(0,0)--(153,0);
+\draw[ink,dashed,line width=.55bp] (0,10)--(153,10);
+\foreach \x/\lo/\lab/\hi/\tone in {25/\LowExact/\LowLabel/70/fail,76/\HighExact/\HighLabel/60/pass,128/\LowExact/\LowLabel/70/common}{
+ \draw[\tone!16,line width=12bp] (\x,\lo-50)--(\x,\hi-50);
+ \draw[\tone,line width=1.6bp] (\x,\lo-50)--(\x,\hi-50);
+ \draw[\tone,line width=1.1bp] (\x-7,\lo-50)--(\x+7,\lo-50) (\x-7,\hi-50)--(\x+7,\hi-50);
+ \node[above=1bp,text=\tone] at (\x,\hi-50){\hi};
+ \node[below=1bp,text=\tone] at (\x,\lo-50){\lab};
+}
+\node[below=2bp] at (25,0){0.15};
+\node[below=2bp] at (76,0){0.40};
+\node[below=2bp] at (128,0){All loads};
+\node[rotate=90] at (-21,12){Minimum ammonia feed (sccm)};
+\node at (76,-3.9){Current density (A\,cm$^{-2}$)};
+\end{scope}
+\node at (90,-17){(a)  Countertransport, $d_i=0.01$};
+\node at (315,-17){(b)  One feed for all dispersions};
+\end{tikzpicture}
+\end{document}
