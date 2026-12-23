@@ -68,6 +68,6 @@ For the graded-grid study, start in the top level of a separate fresh copy. The 
 
 The integer mesh coordinates in fv_knots.npy are scaled by 2⁴⁰. Divide by that factor to recover the nodes. The final command rechecks the box calculations at higher precision. The flux guarantee is conditional on the mesh, model and discrete balance assumptions in the paper. The other Python modules supply functions used by these programs. Some historical standalone routines require data outside this subset.
 
-## Release status
+## Access and reuse
 
-This private repository is for author review. The authors must confirm the scope of release, data rights and software permissions before public distribution. No reuse licence is granted.
+The [experimental and numerical data](data/) and [code](codes/) are publicly available. No separate reuse licence is included.
