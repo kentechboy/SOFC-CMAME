@@ -70,4 +70,4 @@ The integer mesh coordinates in fv_knots.npy are scaled by 2⁴⁰. Divide by th
 
 ## Access and reuse
 
-The [experimental and numerical data](data/) and [code](codes/) are publicly available. No separate reuse licence is included.
+This repository contains the [experimental and numerical data](data/) and [code](codes/) for the study. No separate reuse licence is included.
