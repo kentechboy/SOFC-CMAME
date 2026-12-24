@@ -1,5 +1,9 @@
 # Concentration and flux error bounds for reactive transport with unequal dispersion and their application to direct-ammonia solid oxide fuel cells
 
+**Authors:** Dongyun Kim, Kiho Bae, and Hyunju Kim (corresponding author).
+
+**Manuscript status:** Submitted to *Computer Methods in Applied Mechanics and Engineering* on 24 December 2026. This is the reproducibility repository for the submitted manuscript; no publication DOI has been assigned.
+
 This repository contains the experimental subset, numerical results and programs used to check the paper's comparisons and reproduce Figures 1–8. The application is a direct-ammonia solid oxide fuel cell. The main checks use the archived coefficients. A separate procedure estimates them again from the training sweeps.
 
 ## Run the numerical checks
